@@ -23,3 +23,31 @@ async function init() {
   }
 }
 init();
+
+const opts = () => new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+
+function show(results, w, h) {
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, w, h);
+  results.forEach(r => {
+    const [emo, p] = Object.entries(r.expressions).sort((a, b) => b[1] - a[1])[0];
+    const b = r.detection.box;
+    ctx.strokeStyle = "#22c55e"; ctx.lineWidth = Math.max(2, w / 300);
+    ctx.strokeRect(b.x, b.y, b.width, b.height);
+    ctx.font = `bold ${Math.max(16, w / 30)}px system-ui`;
+    ctx.fillStyle = "#22c55e";
+    ctx.fillText(`${EMO[emo]} ${BG[emo]} ${Math.round(p * 100)}%`, b.x, Math.max(b.y - 8, 20));
+  });
+  if (results[0]) {
+    const ex = results[0].expressions;
+    const top = Object.entries(ex).sort((a, b) => b[1] - a[1])[0];
+    $("top").textContent = `${EMO[top[0]]} ${BG[top[0]]}`;
+    Object.keys(BG).forEach(k => {
+      $("f-" + k).style.width = (ex[k] * 100) + "%";
+      $("p-" + k).textContent = Math.round(ex[k] * 100) + "%";
+    });
+  } else {
+    $("top").textContent = "Няма открито лице";
+  }
+}
