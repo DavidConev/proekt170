@@ -11,3 +11,15 @@ Object.keys(BG).forEach(k => {
   $("bars").insertAdjacentHTML("beforeend",
     `<div class="bar"><span>${BG[k]}</span><div class="track"><div class="fill" id="f-${k}"></div></div><span id="p-${k}">0%</span></div>`);
 });
+
+async function init() {
+  try {
+    await faceapi.nets.tinyFaceDetector.loadFromUri(MODELS);
+    await faceapi.nets.faceExpressionNet.loadFromUri(MODELS);
+    ready = true;
+    $("status").textContent = "Моделът е готов.";
+  } catch (e) {
+    $("status").textContent = "Грешка при зареждане на модела (нужна е интернет връзка).";
+  }
+}
+init();
