@@ -5,3 +5,9 @@ const EMO = { happy:"😄", sad:"😢", angry:"😠", fearful:"😨", surprised:
 const $ = id => document.getElementById(id);
 const video = $("video"), img = $("img"), canvas = $("overlay");
 let running = false, ready = false;
+
+// Лентички за всяка емоция
+Object.keys(BG).forEach(k => {
+  $("bars").insertAdjacentHTML("beforeend",
+    `<div class="bar"><span>${BG[k]}</span><div class="track"><div class="fill" id="f-${k}"></div></div><span id="p-${k}">0%</span></div>`);
+});
